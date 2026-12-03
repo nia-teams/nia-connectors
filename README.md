@@ -15,7 +15,13 @@ Give **Claude Code, Codex, Cursor, Antigravity**, and other global AI tools acce
 
 ## Quick start
 
-Clone the repository and run from its root with Node.js 20.19 or later:
+With Node.js 20.19 or later, start from any directory:
+
+```sh
+npx -y @nia-teams/connectors
+```
+
+To build from source, clone the repository and run from its root:
 
 ```sh
 npm ci
@@ -57,11 +63,18 @@ Every enabled service is exposed behind that single address over Streamable HTTP
 | `HOST` | Listen address. Defaults to `127.0.0.1`. |
 | `PORT` | Listen port. Defaults to `3840`. |
 | `PUBLIC_BASE_URL` | HTTP(S) origin used for generated MCP URLs, OAuth callbacks, and Host/Origin checks. Defaults to loopback; preserve this Host at any reverse proxy. |
-| `NIA_CONNECTORS_HOME` | State directory. Defaults to `~/.nia-connectors`; use a separate directory per instance. |
+| `NIA_CONNECTORS_HOME` | State directory. Defaults to `~/.nia-connectors`; use an absolute path for a custom directory and a separate directory per instance. |
 | `NIA_OAUTH_BROKER_URL` | Trusted OAuth broker base URL. Defaults to `https://nia-teams.com/api/connectors/oauth`. |
 | `ALLOW_STDIO` | Set to `1` to allow running local stdio MCP subprocesses defined by the registry. Disabled by default. |
 
 ## Self-hosting
+
+To run the Docker image locally, build it from the checkout and publish the port only on loopback:
+
+```sh
+docker build -t nia-connectors .
+docker run --rm -p 127.0.0.1:3840:3840 -v nia-connectors-data:/home/node/.nia-connectors nia-connectors
+```
 
 - The hub is single-user and does not authenticate API or `/mcp` requests. Keep it on loopback, a private network, or behind an authenticated TLS proxy.
 - For remote OAuth, set `PUBLIC_BASE_URL` to a browser-reachable HTTPS origin, allow top-level GET requests to `/api/oauth/callback`, and avoid logging query strings at the reverse proxy.
@@ -78,6 +91,10 @@ npm test
 
 Vite serves the dashboard on `127.0.0.1:5173` and proxies API/MCP requests to the Node server. Production serves the dashboard, `/api`, and `/mcp` on one port.
 
-For an offline demo, run `REGISTRY_URL=examples/catalog.json ALLOW_STDIO=1 npm start` after building. The hub loads the bundled sample catalog; enable **本地演示工具** (Local Demo Tools) to try the echo tool.
+The offline demo is available from a source checkout only; the npm package and Docker image do not include `examples/`. After building from source, run this command from the checkout root, then enable **本地演示工具** (Local Demo Tools) in the dashboard to try the echo tool:
+
+```sh
+REGISTRY_URL="$PWD/examples/catalog.json" ALLOW_STDIO=1 npm start
+```
 
 [MIT license](./LICENSE) · [Nia Teams](https://nia-teams.com)

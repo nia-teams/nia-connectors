@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
@@ -17,7 +18,7 @@ const defaultRegistryUrl = 'https://nia-teams.github.io/nia-connector-registry/c
 const app = createApp({
   registryUrl: process.env.REGISTRY_URL ?? defaultRegistryUrl,
   stateDir: process.env.NIA_CONNECTORS_HOME ?? resolve(homedir(), '.nia-connectors'),
-  baseUrl, allowStdio: process.env.ALLOW_STDIO === '1', staticDir: resolve(root, 'web/dist'),
+  baseUrl, allowStdio: process.env.ALLOW_STDIO === '1', staticDir: resolve(root, 'dist/web'),
 });
 const server = app.listen(port, host, () => {
   console.log(`Nia Connectors: ${baseUrl} · MCP: ${new URL('/mcp', baseUrl).href}`);

@@ -14,7 +14,13 @@
 
 ## 快速开始
 
-克隆仓库，使用 Node.js 20.19 或更新版本，在仓库根目录运行：
+使用 Node.js 20.19 或更新版本，在任意目录运行：
+
+```sh
+npx -y @nia-teams/connectors
+```
+
+如需从源码运行，克隆仓库后在仓库根目录执行：
 
 ```sh
 npm ci
@@ -56,11 +62,18 @@ npm start
 | `HOST` | 监听地址，默认为 `127.0.0.1`。 |
 | `PORT` | 监听端口，默认为 `3840`。 |
 | `PUBLIC_BASE_URL` | 用于生成 MCP 地址和 OAuth 回调、验证 Host/Origin 的 HTTP(S) 源，默认为回环地址。反向代理需保留该 Host。 |
-| `NIA_CONNECTORS_HOME` | 状态目录，默认为 `~/.nia-connectors`。多实例需使用独立目录。 |
+| `NIA_CONNECTORS_HOME` | 状态目录，默认为 `~/.nia-connectors`。自定义目录请使用绝对路径，多实例需使用独立目录。 |
 | `NIA_OAUTH_BROKER_URL` | 可信 OAuth 代理的基础地址，默认为 `https://nia-teams.com/api/connectors/oauth`。 |
 | `ALLOW_STDIO` | 设为 `1` 允许运行目录中定义的本地 stdio MCP 子进程，默认关闭。 |
 
 ## 自托管
+
+在仓库根目录构建 Docker 镜像。仅将端口发布到本机回环地址：
+
+```sh
+docker build -t nia-connectors .
+docker run --rm -p 127.0.0.1:3840:3840 -v nia-connectors-data:/home/node/.nia-connectors nia-connectors
+```
 
 - 服务面向单人使用，不校验 API 或 `/mcp` 请求身份。请仅绑定回环地址、放进内网，或置于带鉴权的 TLS 反向代理之后。
 - 远程部署使用 OAuth 时，将 `PUBLIC_BASE_URL` 设为浏览器可访问的 HTTPS 源，放行对 `/api/oauth/callback` 的顶层 GET 请求，且反向代理日志不要记录 query string。
@@ -77,6 +90,10 @@ npm test
 
 开发模式由 Vite 在 `127.0.0.1:5173` 提供界面并转发请求至 Node 服务；生产模式在同一端口提供界面、`/api` 与 `/mcp`。
 
-离线体验时，构建后运行 `REGISTRY_URL=examples/catalog.json ALLOW_STDIO=1 npm start` 即可加载内置示例目录，启用「本地演示工具」可试用回显工具。
+离线演示需要从源码仓库运行。npm 包和 Docker 镜像均不包含 `examples/`。从源码构建后，在仓库根目录运行以下命令，再到界面中启用「本地演示工具」即可试用回显工具：
+
+```sh
+REGISTRY_URL="$PWD/examples/catalog.json" ALLOW_STDIO=1 npm start
+```
 
 [MIT 许可证](./LICENSE) · [Nia Teams](https://nia-teams.com)

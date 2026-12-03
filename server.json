@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nia-teams/nia-connectors",
+  "title": "Nia Connectors",
+  "description": "Connect AI clients to services via a local MCP gateway with encrypted credentials.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/nia-teams/nia-connectors",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/nia-teams/nia-connectors",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@nia-teams/connectors",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:3840/mcp"
+      }
+    }
+  ]
+}

@@ -11,21 +11,24 @@ Use the hub on the user's machine. Its dashboard manages credentials and connect
 
 Check the default instance with `curl -fsS http://127.0.0.1:3840/api/health`. A healthy instance returns `{"ok":true,"service":"nia-connectors"}`. If the user already has a configured instance, use its address and leave that instance running.
 
-If the repository is not cloned locally yet, clone `https://github.com/nia-teams/nia-connectors`. To start the default instance, run from the local `nia-connectors` checkout with Node.js 20.19 or later:
+If you need to start a new instance, use Node.js 20.19 or later and choose one path:
 
-```sh
-npm ci
-npm run build
-npm start
-```
+- **npm package:** Run `npx -y @nia-teams/connectors` from any directory. It starts the hub directly.
+- **Source checkout:** Clone `https://github.com/nia-teams/nia-connectors` and run these commands from the checkout root:
+
+  ```sh
+  npm ci
+  npm run build
+  npm start
+  ```
 
 Keep the server running while using it. Check health again, then use `GET /api/catalog` to confirm the catalog loads and find the connector's ID, `kind`, and enabled state. Health alone does not check the catalog or any upstream service.
 
 ## MCP connectors
 
-Connect the MCP client to `http://127.0.0.1:3840/mcp` using Streamable HTTP. If needed, open **接入 Agent** (Connect Agent) in the dashboard and copy the `mcpServers` configuration for clients that accept it.
+Connect the MCP client to the running hub’s `/mcp` endpoint (`http://127.0.0.1:3840/mcp` by default) using Streamable HTTP. If needed, open **接入 Agent** (Connect Agent) in the dashboard and copy the `mcpServers` configuration.
 
-List tools through MCP, then call the listed `<connectorId>__<toolName>`. Refresh the tool list after the user enables a connector or changes its tool filters. If OAuth or an API key is required, send the user to `http://127.0.0.1:3840` to authorize the connector or enter the key. Keep credentials out of chat and shell commands.
+List tools through MCP, then call the listed `<connectorId>__<toolName>`. Refresh the tool list after the user enables a connector or changes its tool filters. If OAuth or an API key is required, send the user to the hub dashboard to authorize the connector or enter the key. Keep credentials out of chat and shell commands.
 
 ## CLI connectors
 
