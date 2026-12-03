@@ -1,6 +1,6 @@
 # Nia Connectors
 
-[English](./README.md) · [连接器目录](https://github.com/nia-teams/nia-connector-registry)
+[English](./README.md) · [连接器目录](https://github.com/nia-teams/nia-connector-registry) · [Glama](https://glama.ai/mcp/servers/nia-teams/nia-connectors)
 
 让 **Claude Code、Codex、Cursor、Antigravity** 等海外 AI，直接用上数百个常用服务（以国内服务为主）。
 
@@ -95,5 +95,13 @@ npm test
 ```sh
 REGISTRY_URL="$PWD/examples/catalog.json" ALLOW_STDIO=1 npm start
 ```
+
+## Glama 收录
+
+可在 [Glama](https://glama.ai/mcp/servers/nia-teams/nia-connectors) 查看项目评分与工具列表，或通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线测试：
+
+<a href="https://glama.ai/mcp/servers/nia-teams/nia-connectors">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/nia-teams/nia-connectors/badge" alt="Nia Connectors MCP server" />
+</a>
 
 [MIT 许可证](./LICENSE) · [Nia Teams](https://nia-teams.com)

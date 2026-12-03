@@ -1,6 +1,6 @@
 # Nia Connectors
 
-[简体中文](./README_CN.md) · [Connector Registry](https://github.com/nia-teams/nia-connector-registry)
+[简体中文](./README_CN.md) · [Connector Registry](https://github.com/nia-teams/nia-connector-registry) · [Glama](https://glama.ai/mcp/servers/nia-teams/nia-connectors)
 
 Give **Claude Code, Codex, Cursor, Antigravity**, and other global AI tools access to hundreds of services (primarily Chinese services).
 
@@ -96,5 +96,13 @@ The offline demo is available from a source checkout only; the npm package and D
 ```sh
 REGISTRY_URL="$PWD/examples/catalog.json" ALLOW_STDIO=1 npm start
 ```
+
+## Glama MCP Server
+
+Browse the listing, inspect scores, or test with [MCP Inspector](https://glama.ai/mcp/inspector) on [Glama](https://glama.ai/mcp/servers/nia-teams/nia-connectors):
+
+<a href="https://glama.ai/mcp/servers/nia-teams/nia-connectors">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/nia-teams/nia-connectors/badge" alt="Nia Connectors MCP server" />
+</a>
 
 [MIT license](./LICENSE) · [Nia Teams](https://nia-teams.com)
